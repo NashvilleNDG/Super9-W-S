@@ -1271,6 +1271,164 @@ button {
   transform: scale(0.9);
 }
 
+/* Subscribe popup */
+.subscribe-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.subscribe-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.subscribe-modal {
+  position: relative;
+  background: linear-gradient(180deg, #faf8f5 0%, #f0ebe3 100%);
+  max-width: 440px;
+  width: 100%;
+  padding: 2.25rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2), 0 12px 24px rgba(36, 51, 138, 0.08);
+  border: 1px solid rgba(36, 51, 138, 0.12);
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+.subscribe-overlay.is-open .subscribe-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.subscribe-close-x {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.subscribe-close-x:hover {
+  background: var(--navy-dark);
+  transform: scale(1.05);
+}
+
+.subscribe-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.04em;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--red);
+  display: inline-block;
+}
+
+.subscribe-text {
+  font-size: 1rem;
+  color: var(--navy);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.subscribe-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.subscribe-form input[type="email"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(36, 51, 138, 0.25);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subscribe-form input[type="email"]::placeholder {
+  color: #8a94a8;
+}
+
+.subscribe-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(230, 25, 25, 0.15);
+}
+
+.subscribe-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-subscribe {
+  padding: 0.75rem 1.5rem;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-subscribe:hover {
+  background: #c41414;
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(230, 25, 25, 0.4);
+}
+
+.btn-subscribe-close {
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid rgba(36, 51, 138, 0.3);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-subscribe-close:hover {
+  background: rgba(36, 51, 138, 0.06);
+  border-color: var(--navy);
+  color: var(--navy-dark);
+}
+
 @media (max-width: 768px) {
   .footer-inner {
     padding-bottom: 1.5rem;

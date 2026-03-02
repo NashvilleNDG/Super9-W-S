@@ -71,4 +71,33 @@
   document.querySelectorAll(".faq-answer[hidden]").forEach(function (answer) {
     answer.style.display = "block";
   });
+
+  (function subscribePopup() {
+    var overlay = document.getElementById("subscribe-popup");
+    if (!overlay) return;
+
+    var openPopup = function () {
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+    };
+
+    var closePopup = function () {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+    };
+
+    var seen = localStorage.getItem("super9-subscribe-seen");
+    if (!seen) {
+      setTimeout(openPopup, 1500);
+      localStorage.setItem("super9-subscribe-seen", "1");
+    }
+
+    var closeX = overlay.querySelector(".subscribe-close-x");
+    var closeBtn = overlay.querySelector(".btn-subscribe-close");
+    if (closeX) closeX.addEventListener("click", closePopup);
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) closePopup();
+    });
+  })();
 })();
